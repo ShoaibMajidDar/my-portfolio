@@ -11,27 +11,58 @@
 const PROJECTS = [
   {
     id: 'quoting-platform',
-    title: 'Installation Quoting Platform',
+    title: 'AI Quoting & Route Planner',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
     year: '2025',
-    summary: 'Full-stack quoting application with real-time generation over WebSockets, grounded by a hybrid-search RAG pipeline.',
+    summary: 'Agentic quoting engine that turns raw install lists and customer emails into priced, multi-day technician itineraries and client-ready quotes, processing up to 10 parallel batches of 100 rows each with live progress over WebSockets.',
     overview: [
-      'A full-stack installation quoting application built on FastAPI and React, with WebSocket support so quotes generate in real time and the frontend updates live as results stream in.',
-      'Quoting accuracy is grounded by a retrieval-augmented generation system using Qdrant as the vector store: complete document ingestion, chunking, and embedding pipelines, with hybrid search that combines semantic retrieval and BM25 for better precision.'
+      'An end-to-end, AI-native quoting platform built on FastAPI. Unstructured customer data enters through a multi-agent LangGraph workflow: an Actor agent converts messy CSV and Excel files into structured records, and a Reviewer agent validates each result against a strict schema, looping back with feedback until the output passes. Batches run in parallel and results are cached in S3 by content hash, so repeat files return instantly.',
+      'Converted sites are geocoded and grouped with DBSCAN clustering, then assigned to the nearest available technician by Haversine distance. A route-optimization engine plans each technician\'s multi-day itinerary within working-hour limits, deciding between standard drives, hotel stays, and flights, and rolls travel, labor, lodging, and airfare into a fully itemized cost model.',
+      'The platform also automates Samsara telematics quoting. An LLM-powered extraction agent reads installation requests straight from a Gmail inbox, extracting customer details, hardware across 30+ SKUs, legacy-device removals, timelines, and discounts. The quote is priced against the product catalogue with bundle and discount rules, combined with the routing engine\'s travel planning, and delivered as a branded Word document on company letterhead.'
     ],
     highlights: [
-      'FastAPI backend and React frontend connected over WebSockets for real-time quote generation and live UI updates.',
-      'RAG system on Qdrant with full document ingestion, chunking, and embedding pipelines.',
-      'Hybrid retrieval combining semantic vector search with BM25 keyword scoring for improved accuracy.'
+      'Multi-agent Actor–Reviewer workflow on LangGraph (Gemini 2.5 Flash) for self-correcting, schema-validated data conversion of CSV and Excel files up to 50 MB.',
+      'Up to 10 batches of 100 rows processed in parallel, with SHA-256 content-hash S3 caching so repeat uploads skip the LLM entirely.',
+      'Geospatial technician assignment using geocoding in batches of 25, DBSCAN clustering, and Haversine distance.',
+      'Multi-day route optimization within a 9-hour workday, switching automatically to hotel stays beyond 150 miles and flights beyond 300, with itemized cost breakdowns across 40 metro markets.',
+      'Samsara quoting agent: email-to-quote automation with Gmail ingestion, a 259-entry priced hardware catalogue, 10 legacy-device removal types, bundle and discount logic, and branded DOCX output.',
+      'Real-time progress streaming over WebSockets, Excel and PDF reporting, and containerized deployment on AWS ECS with Terraform and GitHub Actions CI/CD.'
     ],
-    tags: ['FastAPI', 'React', 'WebSockets', 'Qdrant', 'RAG'],
+    tags: ['AI Agents', 'LangGraph', 'LLMs', 'FastAPI', 'WebSockets', 'DBSCAN', 'AWS ECS'],
     images: [] // e.g. 'images/quoting-01.png'
   },
   {
+    id: 'fieldops-agentic-rag',
+    title: 'Field Tech AI Copilot',
+    company: 'CodefyU',
+    role: 'Data Scientist',
+    period: '2025 – Present',
+    year: '2025',
+    summary: 'Agentic RAG assistant that answers technicians\' installation questions from 1,600+ vendor manuals, cutting wrong answers from 26% to 11% and reaching 99% vendor-inference accuracy.',
+    overview: [
+      'A production AI assistant that gives field technicians instant, step-by-step installation guidance grounded in official vendor documentation, complete with the relevant diagrams. It serves a web chat and a mobile app from the same backend, so a conversation started on one continues on the other.',
+      'Behind it is an agentic RAG pipeline. A ReAct-style agent reasons through each question and chooses its tools: semantic search, metadata-filtered search, query decomposition, and answer self-verification. A query-enhancement step resolves technician slang, typos, and bare model codes to the right vendor and device, and the agent asks a clarifying question only when the request is genuinely ambiguous. Images are selected from their exact position in the retrieved text, so every diagram shown matches the step it illustrates.',
+      'The knowledge base is built by an automated ingestion pipeline that extracts text and images from PDF, DOCX, and Excel manuals, tags each chunk with LLM-generated metadata, validates those tags against the source documents, and embeds them into Qdrant. A React admin console lets the team add and remove documents with zero-downtime rebuilds: the new index is built and verified in a staging collection before it goes live.',
+      'Quality is tracked with an automated evaluation harness: a 144-question benchmark covering technician slang, typos, ambiguous requests, and cross-vendor traps, scored by deterministic checks plus an LLM-as-judge. Iterating against it raised usable answers from 74% to 89% and cut wrong answers by more than half.'
+    ],
+    highlights: [
+      'ReAct-style agentic RAG with tool calling, query decomposition, and self-verification on Gemini 2.5 Flash and GPT-4o.',
+      'Qdrant knowledge base built from 1,600+ vendor documents, with gte-multilingual embeddings and optional cross-encoder reranking.',
+      'LLM-as-judge evaluation harness: wrong answers 26% → 11%, usable answers 74% → 89%, clarification accuracy 67% → 97%.',
+      '99% vendor-inference accuracy and 96–99% correct source attribution on the 144-question benchmark.',
+      'Answers 85% more questions directly instead of falling back to a clarification menu, even with slang and misspelled model codes.',
+      'React and TypeScript admin console for document management, with zero-downtime staged index rebuilds.',
+      'Chainlit chat with Google Workspace SSO and Postgres-backed history shared between web and mobile.',
+      'Three services on AWS ECS Fargate with Terraform, RDS, S3, GitHub Actions CI/CD, Sentry, and 640+ automated tests.'
+    ],
+    tags: ['Agentic RAG', 'AI Agents', 'Qdrant', 'LLMs', 'LLM-as-Judge', 'FastAPI', 'React', 'AWS ECS'],
+    images: []
+  },
+  {
     id: 'formio-field-data',
-    title: 'Form.io Field Data Suite',
+    title: 'Snap-to-Form Field Data',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
@@ -51,7 +82,7 @@ const PROJECTS = [
   },
   {
     id: 'llm-extraction-pipeline',
-    title: 'LLM Document Extraction Pipeline',
+    title: 'Spreadsheet-to-Data AI Pipeline',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
@@ -70,7 +101,7 @@ const PROJECTS = [
   },
   {
     id: 'technician-field-app',
-    title: 'Technician Field App',
+    title: 'Map-Based Technician Job App',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
@@ -90,7 +121,7 @@ const PROJECTS = [
   },
   {
     id: 'workflow-automations',
-    title: 'Workflow Automation Suite',
+    title: 'Inbox-Triggered Automation Bots',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
@@ -111,7 +142,7 @@ const PROJECTS = [
   },
   {
     id: 'aws-data-infra',
-    title: 'AWS Data Infrastructure',
+    title: 'Real-Time Analytics on AWS',
     company: 'CodefyU',
     role: 'Data Scientist',
     period: '2025 – Present',
@@ -130,7 +161,7 @@ const PROJECTS = [
   },
   {
     id: 'pid-digitization',
-    title: 'P&ID Digitization for HAZOP',
+    title: 'Engineering Drawing Digitizer',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: '2022 – 2024',
@@ -151,7 +182,7 @@ const PROJECTS = [
   },
   {
     id: 'scenario-generator',
-    title: 'Emergency Scenario Generator',
+    title: 'AI Emergency Drill Generator',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: '2022 – 2024',
@@ -171,7 +202,7 @@ const PROJECTS = [
   },
   {
     id: 'nl-to-sql',
-    title: 'NL-to-SQL Analytics Agent',
+    title: 'Ask Your Database in Plain English',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: '2022 – 2024',
@@ -191,7 +222,7 @@ const PROJECTS = [
   },
   {
     id: 'spicedb-rebac',
-    title: 'SpiceDB ReBAC Authorization',
+    title: 'Who-Can-Do-What Access Control',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: '2022 – 2024',
