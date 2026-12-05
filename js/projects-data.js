@@ -11,10 +11,11 @@
 const PROJECTS = [
   {
     id: 'quoting-platform',
-    title: 'AI Quoting & Route Planner',
+    title: 'AI Quote Planner',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
+    ownership: 'Solo, end to end',
     year: '2025',
     summary: 'Agentic quoting engine that turns raw install lists and customer emails into priced, multi-day technician itineraries and client-ready quotes, processing up to 10 parallel batches of 100 rows each with live progress over WebSockets.',
     overview: [
@@ -35,19 +36,21 @@ const PROJECTS = [
   },
   {
     id: 'fieldops-agentic-rag',
-    title: 'Field Tech AI Copilot',
+    title: 'Field Tech Copilot',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
+    ownership: 'Solo, end to end',
     year: '2025',
-    summary: 'Agentic RAG assistant that answers technicians\' installation questions from 1,600+ vendor manuals, cutting wrong answers from 26% to 11% and reaching 99% vendor-inference accuracy.',
+    summary: 'Agentic RAG assistant that answers technicians\' installation questions from 1,600+ vendor manuals for 200+ field technicians, cutting wrong answers from 26% to 11% and reaching 99% vendor-inference accuracy.',
     overview: [
-      'A production AI assistant that gives field technicians instant, step-by-step installation guidance grounded in official vendor documentation, complete with the relevant diagrams. It serves a web chat and a mobile app from the same backend, so a conversation started on one continues on the other.',
+      'Designed and built solo, this production AI assistant is used by 200+ field technicians. It gives them instant, step-by-step installation guidance grounded in official vendor documentation, complete with the relevant diagrams. It serves a web chat and a mobile app from the same backend, so a conversation started on one continues on the other.',
       'Behind it is an agentic RAG pipeline. A ReAct-style agent reasons through each question and chooses its tools: semantic search, metadata-filtered search, query decomposition, and answer self-verification. A query-enhancement step resolves technician slang, typos, and bare model codes to the right vendor and device, and the agent asks a clarifying question only when the request is genuinely ambiguous. Images are selected from their exact position in the retrieved text, so every diagram shown matches the step it illustrates.',
       'The knowledge base is built by an automated ingestion pipeline that extracts text and images from PDF, DOCX, and Excel manuals, tags each chunk with LLM-generated metadata, validates those tags against the source documents, and embeds them into Qdrant. A React admin console lets the team add and remove documents with zero-downtime rebuilds: the new index is built and verified in a staging collection before it goes live.',
       'Quality is tracked with an automated evaluation harness: a 144-question benchmark covering technician slang, typos, ambiguous requests, and cross-vendor traps, scored by deterministic checks plus an LLM-as-judge. Iterating against it raised usable answers from 74% to 89% and cut wrong answers by more than half.'
     ],
     highlights: [
+      'Built solo and used in production by 200+ field technicians.',
       'ReAct-style agentic RAG with tool calling, query decomposition, and self-verification on Gemini 2.5 Flash and GPT-4o.',
       'Qdrant knowledge base built from 1,600+ vendor documents, with gte-multilingual embeddings and optional cross-encoder reranking.',
       'LLM-as-judge evaluation harness: wrong answers 26% → 11%, usable answers 74% → 89%, clarification accuracy 67% → 97%.',
@@ -62,37 +65,47 @@ const PROJECTS = [
   },
   {
     id: 'formio-field-data',
-    title: 'Snap-to-Form Field Data',
+    title: 'Smart Field Forms',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
+    ownership: 'Team project',
     year: '2025',
-    summary: 'Form.io forms with custom components and authentication, rendered inside a mobile app, plus LLM-vision APIs that read uploaded images in real time.',
+    summary: 'Offline-ready inspection forms used by 200+ field technicians inside a mobile app, with a custom SDK that gives them the phone\'s camera, GPS, and barcode scanner, and an AI service that reads VINs from photos and flags blurry images in real time.',
     overview: [
-      'Forms built in Form.io with custom components and authentication, rendered inside a mobile app so field teams can collect structured data on site.',
-      'Companion APIs connect to Form.io and extract details from user-uploaded images in real time using LLM-based vision processing, turning photos into structured form data without manual entry.'
+      'More than 200 field technicians complete every installation record on their phones, so the forms had to feel native. The forms are built in Form.io and rendered through a Next.js app that runs inside the company\'s React Native mobile app as a WebView. Built as part of a team, with ownership of the Device Bridge SDK, the custom components, the forms themselves, and the AI VIN extraction API.',
+      'A web page inside a WebView cannot reach the phone\'s hardware on its own, so a custom TypeScript Device Bridge SDK lets the form talk to the mobile app. Through it, forms open the native camera, read GPS location, scan barcodes, and save drafts, with typed errors and timeouts so a slow device never freezes the form. The SDK is released as a versioned package with automated tests.',
+      'On top of the SDK sit custom Form.io components tailored to field work: a GPS capture with accuracy warnings, native barcode and VIN scanners, photo upload with automatic retry, and a review step that blocks submission until every photo has finished uploading. Scan fields validate IMEI numbers and 17-character VINs as they are entered, and duplicate serial numbers are flagged instantly.',
+      'The forms work offline. Progress is saved as a draft on the device as the technician works and restored exactly when the form reopens, so a dropped signal or a closed app never loses data; connectivity is checked before submitting.',
+      'An AI-powered VIN extraction API reads the vehicle identification number straight from a photo and reports when the image is too blurry to use. It runs live in the form: technicians are warned immediately if the VIN or serial number they typed does not match the photo, or if they need to retake a blurry picture. Because these photos are also used for billing, catching errors on site prevents rework and billing disputes later.'
     ],
     highlights: [
-      'Form.io forms with custom components and authentication for field data collection.',
-      'Forms rendered inside a mobile app for on-site use.',
-      'APIs that extract details from user-uploaded images in real time via LLM-based vision processing.'
+      'Used by 200+ field technicians; built as part of a team.',
+      'Device Bridge SDK in TypeScript connecting WebView forms to the mobile app\'s camera, GPS, barcode scanner, and drafts.',
+      'Custom Form.io components built for field needs: GPS capture, barcode and VIN scanning, photo upload with retry, and a pre-submit review step.',
+      'Offline-first design with automatic draft saving and reliable restore, so no work is lost without signal.',
+      'AI VIN extraction API that reads VINs from photos and detects blurry images, live in production.',
+      'Real-time validation of VINs, IMEI numbers, and duplicate serial numbers, reducing billing errors caused by bad data or unusable photos.',
+      'Next.js renderer with 7 cached Airtable lookup APIs for hardware, customers, and scheduled installs.'
     ],
-    tags: ['Form.io', 'LLM Vision', 'Mobile', 'REST APIs'],
+    tags: ['Form.io', 'TypeScript SDK', 'React Native WebView', 'Next.js', 'AI Vision', 'Offline-First'],
     images: [] // e.g. 'images/formio-01.png'
   },
   {
     id: 'llm-extraction-pipeline',
-    title: 'Spreadsheet-to-Data AI Pipeline',
+    title: 'AI Spreadsheet Extractor',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
+    ownership: 'Solo, end to end',
     year: '2025',
-    summary: 'Asynchronous LLM-powered Excel extraction: jobs flow through RabbitMQ and are handled by scalable Python workers.',
+    summary: 'Asynchronous LLM-powered Excel extraction that turns around 10 new spreadsheets every week into clean records, with jobs flowing through RabbitMQ to scalable Python workers.',
     overview: [
       'An automated extraction pipeline that uses LLMs to parse and interpret structured data from Excel files, turning messy spreadsheets into clean, usable records.',
       'Jobs flow through a RabbitMQ message queue and are handled by Python workers, so processing scales asynchronously instead of blocking on each document.'
     ],
     highlights: [
+      'Processes around 10 new Excel files every week with no manual data entry.',
       'LLM-based parsing and interpretation of structured Excel data.',
       'RabbitMQ message queue with Python workers for scalable asynchronous job handling.'
     ],
@@ -101,17 +114,18 @@ const PROJECTS = [
   },
   {
     id: 'technician-field-app',
-    title: 'Map-Based Technician Job App',
+    title: 'Technician Job App',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
     year: '2025',
-    summary: 'AppSheet app where technicians pick a job on a map and log completed work straight into Airtable.',
+    summary: 'AppSheet app used by 200 field technicians to pick a job on a map and log completed work straight into Airtable.',
     overview: [
-      'An AppSheet app built for field technicians: jobs appear on a map, the technician selects the one they\'re at, and records what they\'ve done on site. The app reads from and writes back to Airtable, so the office sees field updates as they land.',
+      'An AppSheet app used by 200 field technicians: jobs appear on a map, the technician selects the one they\'re at, and records what they\'ve done on site. The app reads from and writes back to Airtable, so the office sees field updates as they land.',
       'It also runs image OCR, extracting text automatically from photos technicians upload in the field, so paperwork turns into structured data without anyone retyping it.'
     ],
     highlights: [
+      'Used by 200 field technicians to find jobs and log completed work.',
       'Map-based job selection: technicians pick their job from a map and log completed work on site.',
       'Two-way Airtable connection for reading and writing operational data.',
       'Image OCR for extracting text from photos uploaded in the field.'
@@ -121,7 +135,7 @@ const PROJECTS = [
   },
   {
     id: 'workflow-automations',
-    title: 'Inbox-Triggered Automation Bots',
+    title: 'Inbox Automation Bots',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
@@ -142,7 +156,7 @@ const PROJECTS = [
   },
   {
     id: 'aws-data-infra',
-    title: 'Real-Time Analytics on AWS',
+    title: 'Real-Time AWS Analytics',
     company: 'CodefyU',
     role: 'Senior Data Scientist',
     period: 'Jun 2025 – Present',
@@ -165,6 +179,7 @@ const PROJECTS = [
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: 'Sep 2023 – Jun 2025',
+    ownership: 'Solo, end to end',
     year: '2023–25',
     summary: 'End-to-end computer-vision system that digitizes piping & instrumentation diagrams: YOLO detection at 91% accuracy, OCR, and a custom pixel-traversal linker.',
     overview: [
@@ -182,10 +197,11 @@ const PROJECTS = [
   },
   {
     id: 'scenario-generator',
-    title: 'AI Emergency Drill Generator',
+    title: 'Emergency Drill Generator',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: 'Sep 2023 – Jun 2025',
+    ownership: 'Solo, end to end',
     year: '2023–25',
     summary: 'FastAPI microservice that auto-generates emergency scenarios from facility documents with LLMs, integrated into a NestJS backend.',
     overview: [
@@ -202,10 +218,11 @@ const PROJECTS = [
   },
   {
     id: 'nl-to-sql',
-    title: 'Ask Your Database in Plain English',
+    title: 'Text-to-SQL Agent',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: 'Sep 2023 – Jun 2025',
+    ownership: 'Solo, end to end',
     year: '2023–25',
     summary: 'LLM-driven natural-language-to-SQL agent with guardrails against data manipulation and dynamic tabular, textual, or graphical output.',
     overview: [
@@ -222,7 +239,7 @@ const PROJECTS = [
   },
   {
     id: 'spicedb-rebac',
-    title: 'Who-Can-Do-What Access Control',
+    title: 'Access Control System',
     company: 'Graphic Weave',
     role: 'Data Scientist',
     period: 'Sep 2023 – Jun 2025',

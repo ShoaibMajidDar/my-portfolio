@@ -72,6 +72,11 @@ const renderProjectDetail = () => {
           <dt class="mono">Role</dt>
           <dd>${project.role}</dd>
         </div>
+        ${project.ownership ? `
+        <div>
+          <dt class="mono">Built</dt>
+          <dd>${project.ownership}</dd>
+        </div>` : ''}
         <div>
           <dt class="mono">Period</dt>
           <dd>${project.period}</dd>
@@ -99,26 +104,20 @@ const renderProjectDetail = () => {
       </section>
     </div>
 
+    <div class="container">
     <nav class="project-pagination" aria-label="Project navigation">
       ${prev ? `
         <a class="pagination-link prev" href="project.html?id=${prev.id}">
           <span class="mono">&larr; Previous</span>
           <span class="pagination-title">${prev.title}</span>
-        </a>` : `
-        <span class="pagination-link prev disabled">
-          <span class="mono">&larr; Previous</span>
-          <span class="pagination-title">·</span>
-        </span>`}
+        </a>` : '<span></span>'}
       ${next ? `
         <a class="pagination-link next" href="project.html?id=${next.id}">
           <span class="mono">Next &rarr;</span>
           <span class="pagination-title">${next.title}</span>
-        </a>` : `
-        <span class="pagination-link next disabled">
-          <span class="mono">Next &rarr;</span>
-          <span class="pagination-title">·</span>
-        </span>`}
-    </nav>`;
+        </a>` : '<span></span>'}
+    </nav>
+    </div>`;
 };
 
 document.addEventListener('DOMContentLoaded', renderProjectDetail);
