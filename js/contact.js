@@ -53,13 +53,13 @@ const initContactForm = () => {
             });
 
             if (response.ok) {
-                showStatus('Thank you! Your message has been sent successfully. I\'ll get back to you soon!', 'success');
+                showStatus('Thanks, your message was sent. I\'ll reply by email.', 'success');
                 form.reset();
             } else {
                 throw new Error('Form submission failed');
             }
         } catch (error) {
-            showStatus('Oops! Something went wrong. Please try again or email me directly.', 'error');
+            showStatus('The message didn't send. Try again or email me directly.', 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnText;

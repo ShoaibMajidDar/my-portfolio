@@ -56,7 +56,7 @@ const renderProjectDetail = () => {
   root.innerHTML = `
     <header class="project-hero">
       <div class="container">
-        <a href="portfolio.html" class="crumb mono">&larr; Index of work</a>
+        <a href="portfolio.html" class="crumb mono">&larr; All projects</a>
         <span class="proj-num mono">Case study № ${pad2(idx + 1)} / ${pad2(PROJECTS.length)}</span>
         <h1>${project.title}</h1>
       </div>
